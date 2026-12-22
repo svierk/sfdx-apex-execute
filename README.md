@@ -24,10 +24,10 @@ jobs:
           persist-credentials: false
 
       - name: Install SF CLI
-        uses: svierk/sfdx-cli-setup@v1.1.2
+        uses: svierk/sfdx-cli-setup@v1.2.0
 
       - name: Salesforce Org Login
-        uses: svierk/sfdx-login@v1.4.2
+        uses: svierk/sfdx-login@v1.4.3
         with:
           client-id: ${{ secrets.SFDX_CONSUMER_KEY }}
           jwt-secret-key: ${{ secrets.SFDX_JWT_SECRET_KEY }}
@@ -35,7 +35,7 @@ jobs:
           alias: awesome-org
 
       - name: Deploy Metadata
-        uses: svierk/sfdx-deploy@v1.2.2
+        uses: svierk/sfdx-deploy@v1.6.0
         with:
           source-dir: force-app
           target-org: awesome-org
@@ -82,7 +82,7 @@ The glob is expanded and executed in alphabetical order, so a folder of numbered
 
       - name: Upload Apex Logs
         if: always()
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: apex-logs
           path: ./logs/apex
